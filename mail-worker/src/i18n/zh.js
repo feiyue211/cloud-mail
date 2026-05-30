@@ -65,6 +65,7 @@ const zh = {
 	notAdmin: '输入的邮箱不是管理员邮箱',
 	emailExistDatabase: '有邮箱已存在数据库中',
 	notConfigOss: '对象存储未配置',
+	invalidProjectLink: '项目链接必须是有效的URL（例如 https://example.com）',
 	perms: {
 		"邮件": "邮件",
 		"邮件发送": "邮件发送",

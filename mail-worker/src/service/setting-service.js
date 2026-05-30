@@ -59,14 +59,16 @@ const settingService = {
 			linuxdoSwitch = false
 		}
 
-		console.log(projectLink)
-
-		if (typeof projectLink === 'string' && projectLink === 'false') {
+		if (!projectLink || projectLink === 'false' || projectLink === false) {
 			projectLink = false
-		} else if (projectLink === false) {
-			projectLink = false
-		} else {
+		} else if (projectLink === 'true' || projectLink === true) {
 			projectLink = true
+		} else {
+			try {
+				new URL(projectLink);
+			} catch (e) {
+				throw new BizError(t('invalidProjectLink'));
+			}
 		}
 
 		setting.projectLink = projectLink;
